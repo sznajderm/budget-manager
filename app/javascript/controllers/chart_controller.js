@@ -11,6 +11,12 @@ export default class extends Controller {
   }
 
   connect() {
+    if (this.incomeValue === 0 && this.expensesValue === 0) {
+      this.canvasTarget.parentElement.innerHTML =
+        '<p class="text-slate-400 text-center py-12">No transactions this month.</p>'
+      return
+    }
+
     new Chart(this.canvasTarget, {
       type: "bar",
       data: {

@@ -10,7 +10,12 @@
       "Bash(bundle exec:*)",
       "Bash(bin/rails generate:*)",
       "Bash(bin/rails db:migrate)",
-      "Bash(bundle add:*)"
+      "Bash(bundle add:*)",
+      "Bash(find /Users/akra/Projects/budget-manager/app/views/devise -name *.html.erb -type f)",
+      "Bash(bin/rails tailwindcss:build 2>&1)",
+      "Bash(grep -r Content /Users/akra/Projects/budget-manager/app/views --include=*.erb)",
+      "Bash(grep -r Content /Users/akra/Projects/budget-manager --include=*.rb --include=*.erb --include=*.js)",
+      "Bash(bin/rails routes:*)"
     ]
   }
 }

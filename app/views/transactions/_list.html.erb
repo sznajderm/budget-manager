@@ -1,0 +1,25 @@
+<%= turbo_frame_tag "transactions_list" do %>
+  <div>
+    <strong>Income:</strong> <%= number_to_currency(transactions.income.sum(:amount), unit: "PLN ", precision: 2) %>
+    <strong>Expenses:</strong> <%= number_to_currency(transactions.expense.sum(:amount), unit: "PLN ", precision: 2) %>
+    <strong>Balance:</strong> <%= number_to_currency(transactions.income.sum(:amount) - transactions.expense.sum(:amount), unit: "PLN ", precision: 2) %>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% transactions.each do |transaction| %>
+        <%= render "transactions/transaction", transaction: transaction %>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

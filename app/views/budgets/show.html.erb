@@ -1,9 +1,17 @@
 <h1><%= @budget.name %></h1>
 <p><%= @budget.description %></p>
-<div>
-  <strong>Balance:</strong> <%= number_to_currency(@budget.balance, unit: "PLN ", precision: 2) %>
-</div>
+
 <div>
   <%= link_to "Edit", edit_budget_path(@budget) %>
   <%= link_to "Back", budgets_path %>
+  <%= button_to "Delete", budget_path(@budget), method: :delete,
+      data: { turbo_confirm: "Are you sure? This will delete all transactions." } %>
 </div>
+
+<div>
+  <%= link_to "Add Transaction", new_budget_transaction_path(@budget) %>
+  <%= link_to "Upload CSV", new_budget_import_path(@budget) %>
+</div>
+
+<%= render "transactions/list", budget: @budget, transactions: @budget.transactions,
+    categories: current_user.categories.order(:name) %>

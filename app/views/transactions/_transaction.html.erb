@@ -1,0 +1,16 @@
+<tr>
+  <td><%= transaction.date %></td>
+  <td><%= transaction.description %></td>
+  <td><%= transaction.category.name %></td>
+  <td>
+    <span class="<%= transaction.income? ? 'text-green-600' : 'text-red-600' %>">
+      <%= transaction.transaction_type.humanize %>
+    </span>
+  </td>
+  <td><%= number_to_currency(transaction.amount, unit: "PLN ", precision: 2) %></td>
+  <td>
+    <%= link_to "Edit", edit_budget_transaction_path(transaction.budget, transaction) %>
+    <%= button_to "Delete", budget_transaction_path(transaction.budget, transaction),
+        method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+  </td>
+</tr>

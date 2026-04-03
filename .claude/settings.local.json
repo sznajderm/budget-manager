@@ -7,7 +7,9 @@
       "Bash(pg_ctl -D /usr/local/var/postgres start)",
       "Bash(pg_ctl -D /opt/homebrew/var/postgres start)",
       "Bash(bundle install:*)",
-      "Bash(bundle exec:*)"
+      "Bash(bundle exec:*)",
+      "Bash(bin/rails generate:*)",
+      "Bash(bin/rails db:migrate)"
     ]
   }
 }

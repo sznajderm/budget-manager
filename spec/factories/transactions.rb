@@ -1,10 +1,20 @@
 FactoryBot.define do
   factory :transaction do
-    description { "MyString" }
-    amount { "9.99" }
-    date { "2026-04-03" }
-    transaction_type { 1 }
-    budget { nil }
-    category { nil }
+    sequence(:description) { |n| "Transaction #{n}" }
+    amount { 100.00 }
+    transaction_type { :expense }
+    date { Date.current }
+    budget
+    category
+
+    trait :income do
+      transaction_type { :income }
+      description { "Income transaction" }
+    end
+
+    trait :expense do
+      transaction_type { :expense }
+      description { "Expense transaction" }
+    end
   end
 end

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gem which:*)",
+      "Bash(gem list:*)",
+      "Bash(brew services:*)",
+      "Bash(pg_ctl -D /usr/local/var/postgres start)",
+      "Bash(pg_ctl -D /opt/homebrew/var/postgres start)"
+    ]
+  }
+}

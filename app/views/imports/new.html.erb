@@ -1,0 +1,16 @@
+<h1>Import Transactions to <%= @budget.name %></h1>
+
+<p>Upload a CSV file with the following format:</p>
+<code>date,description,amount,type,category</code>
+
+<%= form_with(url: budget_imports_path(@budget), method: :post, multipart: true) do |f| %>
+  <div>
+    <%= f.label :file, "CSV File" %>
+    <%= f.file_field :file, accept: ".csv" %>
+  </div>
+  <div>
+    <%= f.submit "Upload and Preview" %>
+  </div>
+<% end %>
+
+<%= link_to "Back", budget_path(@budget) %>

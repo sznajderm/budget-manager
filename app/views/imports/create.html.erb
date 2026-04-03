@@ -1,0 +1,50 @@
+<h1>Import Transactions to <%= @budget.name %></h1>
+
+<% if @result[:imported] %>
+  <div>
+    <h2>Import Complete</h2>
+    <p>Imported <%= @result[:imported] %> of <%= @result[:total] %> transactions. <%= @result[:skipped] %> rows skipped.</p>
+    <%= link_to "Back to Budget", budget_path(@budget) %>
+  </div>
+<% else %>
+  <h2>Preview</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Errors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @result[:rows].each do |row| %>
+        <tr style="background-color: <%= row[:valid] ? '#e6ffe6' : '#ffe6e6' %>;">
+          <td><%= row[:valid] ? "Valid" : "Invalid" %></td>
+          <td><%= row[:raw][:date] %></td>
+          <td><%= row[:raw][:description] %></td>
+          <td><%= row[:raw][:amount] %></td>
+          <td><%= row[:raw][:type] %></td>
+          <td><%= row[:raw][:category] %></td>
+          <td><%= row[:errors].join(", ") if row[:errors].any? %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% valid_count = @result[:rows].count { |r| r[:valid] } %>
+  <% invalid_count = @result[:rows].count { |r| !r[:valid] } %>
+  <p><%= valid_count %> valid, <%= invalid_count %> invalid rows.</p>
+
+  <%= form_with(url: budget_imports_path(@budget), method: :post) do |f| %>
+    <%= f.hidden_field :csv_data, value: @csv_data %>
+    <%= f.hidden_field :confirm, value: "true" %>
+    <%= f.submit "Confirm Import (#{valid_count} transactions)" %>
+  <% end %>
+
+  <%= link_to "Cancel", budget_path(@budget) %>
+<% end %>

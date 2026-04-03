@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :category do
-    name { "MyString" }
-    user { nil }
+    sequence(:name) { |n| "Category #{n}" }
+    user
   end
 end

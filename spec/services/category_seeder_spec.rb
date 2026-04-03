@@ -2,12 +2,9 @@ require "rails_helper"
 
 RSpec.describe CategorySeeder do
   describe ".call" do
-    let(:user) do
-      User.skip_callback(:create, :after, :seed_default_categories)
-      user = create(:user)
-      User.set_callback(:create, :after, :seed_default_categories)
-      user
-    end
+    before { User.skip_callback(:create, :after, :seed_default_categories) }
+    after  { User.set_callback(:create, :after, :seed_default_categories) }
+    let(:user) { create(:user) }
 
     it "creates 30 default categories for the user" do
       expect { CategorySeeder.call(user) }.to change { user.categories.count }.by(30)

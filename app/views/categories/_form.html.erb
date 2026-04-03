@@ -1,0 +1,19 @@
+<%= form_with(model: category, class: "space-y-4") do |f| %>
+  <% if category.errors.any? %>
+    <div class="text-red-600">
+      <h3><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h3>
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name, required: true %>
+  </div>
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

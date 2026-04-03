@@ -1,0 +1,17 @@
+<div>
+  <h2>Reassign Transactions</h2>
+  <p>This category has <%= @category.transactions.count %> transaction(s). Choose a category to reassign them to before deleting:</p>
+
+  <%= form_with(url: category_path(@category), method: :delete) do |f| %>
+    <div>
+      <%= f.label :reassign_to, "Reassign to" %>
+      <%= f.collection_select :reassign_to,
+          current_user.categories.where.not(id: @category.id).order(:name),
+          :id, :name, { prompt: "Select category" } %>
+    </div>
+    <div>
+      <%= f.submit "Delete and Reassign" %>
+      <%= link_to "Cancel", categories_path %>
+    </div>
+  <% end %>
+</div>

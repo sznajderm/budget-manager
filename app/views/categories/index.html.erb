@@ -1,0 +1,28 @@
+<h1>Categories</h1>
+<%= link_to "New Category", new_category_path %>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Transactions</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @categories.each do |category| %>
+      <tr>
+        <td><%= category.name %></td>
+        <td><%= category.transactions.count %></td>
+        <td>
+          <%= link_to "Edit", edit_category_path(category) %>
+          <% if category.transactions.any? %>
+            <%= link_to "Delete", edit_category_path(category, delete: true) %>
+          <% else %>
+            <%= button_to "Delete", category_path(category), method: :delete,
+                data: { turbo_confirm: "Are you sure?" } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

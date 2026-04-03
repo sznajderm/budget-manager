@@ -13,5 +13,39 @@
   <%= link_to "Upload CSV", new_budget_import_path(@budget) %>
 </div>
 
-<%= render "transactions/list", budget: @budget, transactions: @budget.transactions,
-    categories: current_user.categories.order(:name) %>
+<%= form_with(url: budget_path(@budget), method: :get,
+    data: { turbo_frame: "transactions_list", controller: "filter-form" }) do |f| %>
+  <div>
+    <%= f.label :category_id, "Category" %>
+    <%= f.collection_select :category_id, @categories, :id, :name,
+        { include_blank: "All Categories" },
+        { data: { action: "change->filter-form#submit" } } %>
+  </div>
+
+  <div>
+    <%= f.label :transaction_type, "Type" %>
+    <%= f.select :transaction_type,
+        options_for_select([["All", ""], ["Income", "income"], ["Expense", "expense"]], params[:transaction_type]),
+        {},
+        { data: { action: "change->filter-form#submit" } } %>
+  </div>
+
+  <div>
+    <%= f.label :date_from, "From" %>
+    <%= f.date_field :date_from, value: params[:date_from],
+        data: { action: "change->filter-form#submit" } %>
+  </div>
+
+  <div>
+    <%= f.label :date_to, "To" %>
+    <%= f.date_field :date_to, value: params[:date_to],
+        data: { action: "change->filter-form#submit" } %>
+  </div>
+
+  <div>
+    <%= f.submit "Filter" %>
+  </div>
+<% end %>
+
+<%= render "transactions/list", budget: @budget, transactions: @transactions,
+    categories: @categories %>

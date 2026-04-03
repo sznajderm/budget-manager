@@ -6,6 +6,11 @@ class BudgetsController < ApplicationController
   end
 
   def show
+    @categories = current_user.categories.order(:name)
+    @transactions = @budget.transactions
+      .by_category(params[:category_id])
+      .by_type(params[:transaction_type])
+      .by_date_range(params[:date_from], params[:date_to])
   end
 
   def new

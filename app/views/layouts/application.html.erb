@@ -17,38 +17,57 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <nav>
-      <div>
-        <strong><%= link_to "Budget Manager", root_path %></strong>
+  <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <nav class="bg-indigo-600 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-8">
+            <%= link_to "Budget Manager", root_path, class: "text-white text-lg font-bold tracking-tight" %>
 
-        <% if user_signed_in? %>
-          <div>
-            <%= link_to "Dashboard", root_path %>
-            <%= link_to "Budgets", budgets_path %>
-            <%= link_to "Categories", categories_path %>
+            <% if user_signed_in? %>
+              <div class="hidden md:flex items-center gap-1">
+                <%= link_to "Dashboard", root_path, class: "px-3 py-2 rounded-lg text-sm font-medium text-indigo-100 hover:text-white hover:bg-indigo-500 transition-colors" %>
+                <%= link_to "Budgets", budgets_path, class: "px-3 py-2 rounded-lg text-sm font-medium text-indigo-100 hover:text-white hover:bg-indigo-500 transition-colors" %>
+                <%= link_to "Categories", categories_path, class: "px-3 py-2 rounded-lg text-sm font-medium text-indigo-100 hover:text-white hover:bg-indigo-500 transition-colors" %>
+              </div>
+            <% end %>
           </div>
 
-          <div>
-            <span><%= current_user.email %></span>
-            <%= button_to "Log out", destroy_user_session_path, method: :delete %>
+          <% if user_signed_in? %>
+            <div class="flex items-center gap-4">
+              <span class="hidden sm:inline text-sm text-indigo-200"><%= current_user.email %></span>
+              <%= button_to "Log out", destroy_user_session_path, method: :delete,
+                  class: "px-3 py-1.5 text-sm font-medium text-indigo-100 hover:text-white border border-indigo-400 rounded-lg hover:bg-indigo-500 transition-colors" %>
+            </div>
+          <% end %>
+        </div>
+
+        <% if user_signed_in? %>
+          <div class="md:hidden flex items-center gap-1 pb-3 -mt-1">
+            <%= link_to "Dashboard", root_path, class: "px-3 py-2 rounded-lg text-sm font-medium text-indigo-100 hover:text-white hover:bg-indigo-500 transition-colors" %>
+            <%= link_to "Budgets", budgets_path, class: "px-3 py-2 rounded-lg text-sm font-medium text-indigo-100 hover:text-white hover:bg-indigo-500 transition-colors" %>
+            <%= link_to "Categories", categories_path, class: "px-3 py-2 rounded-lg text-sm font-medium text-indigo-100 hover:text-white hover:bg-indigo-500 transition-colors" %>
           </div>
         <% end %>
       </div>
     </nav>
 
-    <main>
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
       <% if notice.present? %>
-        <div><%= notice %></div>
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg px-4 py-3 text-sm mb-6">
+          <%= notice %>
+        </div>
       <% end %>
 
       <% if alert.present? %>
-        <div><%= alert %></div>
+        <div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-lg px-4 py-3 text-sm mb-6">
+          <%= alert %>
+        </div>
       <% end %>
 
       <%= yield %>

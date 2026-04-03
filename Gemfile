@@ -68,3 +68,6 @@ group :development do
 end
 
 gem "csv", "~> 3.3"
+
+# Tailwind CSS [https://github.com/rails/tailwindcss-rails]
+gem "tailwindcss-rails"

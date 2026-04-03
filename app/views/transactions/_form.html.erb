@@ -1,8 +1,8 @@
-<%= form_with(model: [budget, transaction], class: "space-y-4") do |f| %>
+<%= form_with(model: [budget, transaction], class: "space-y-5") do |f| %>
   <% if transaction.errors.any? %>
-    <div class="text-red-600">
-      <h3><%= pluralize(transaction.errors.count, "error") %> prohibited this transaction from being saved:</h3>
-      <ul>
+    <div class="rounded-lg bg-rose-50 border border-rose-200 p-4 mb-6">
+      <h3 class="text-sm font-medium text-rose-800 mb-2"><%= pluralize(transaction.errors.count, "error") %> prohibited this transaction from being saved:</h3>
+      <ul class="list-disc list-inside text-sm text-rose-700 space-y-1">
         <% transaction.errors.full_messages.each do |message| %>
           <li><%= message %></li>
         <% end %>
@@ -11,36 +11,40 @@
   <% end %>
 
   <div>
-    <%= f.label :description %>
-    <%= f.text_field :description, required: true %>
+    <%= f.label :description, class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <%= f.text_field :description, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" %>
   </div>
 
   <div>
-    <%= f.label :amount %>
-    <%= f.number_field :amount, step: 0.01, min: 0.01, required: true %>
+    <%= f.label :amount, class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <%= f.number_field :amount, step: 0.01, min: 0.01, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" %>
   </div>
 
   <div>
-    <%= f.label :transaction_type, "Type" %>
-    <div>
-      <%= f.radio_button :transaction_type, "income" %>
-      <%= f.label :transaction_type_income, "Income" %>
-      <%= f.radio_button :transaction_type, "expense" %>
-      <%= f.label :transaction_type_expense, "Expense" %>
+    <%= f.label :transaction_type, "Type", class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <div class="flex items-center gap-6 mt-1">
+      <div class="flex items-center gap-2">
+        <%= f.radio_button :transaction_type, "income", class: "text-indigo-600 focus:ring-indigo-500" %>
+        <%= f.label :transaction_type_income, "Income", class: "text-sm text-slate-700" %>
+      </div>
+      <div class="flex items-center gap-2">
+        <%= f.radio_button :transaction_type, "expense", class: "text-indigo-600 focus:ring-indigo-500" %>
+        <%= f.label :transaction_type_expense, "Expense", class: "text-sm text-slate-700" %>
+      </div>
     </div>
   </div>
 
   <div>
-    <%= f.label :date %>
-    <%= f.date_field :date, required: true %>
+    <%= f.label :date, class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <%= f.date_field :date, required: true, class: "block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" %>
   </div>
 
   <div>
-    <%= f.label :category_id, "Category" %>
-    <%= f.collection_select :category_id, categories, :id, :name, { prompt: "Select category" } %>
+    <%= f.label :category_id, "Category", class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <%= f.collection_select :category_id, categories, :id, :name, { prompt: "Select category" }, { class: "block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" } %>
   </div>
 
   <div>
-    <%= f.submit %>
+    <%= f.submit class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors cursor-pointer" %>
   </div>
 <% end %>

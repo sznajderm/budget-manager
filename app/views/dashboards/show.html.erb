@@ -1,29 +1,42 @@
-<h1>Dashboard</h1>
+<h1 class="text-2xl font-bold text-slate-900 mb-8">Dashboard</h1>
 
-<div>
-  <h2>Total Balance: <%= number_to_currency(@total_balance, unit: "PLN ", precision: 2) %></h2>
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8">
+  <p class="text-sm font-medium text-slate-500 mb-1">Total Balance</p>
+  <h2 class="text-3xl font-bold <%= @total_balance >= 0 ? 'text-emerald-600' : 'text-rose-600' %>">
+    <%= number_to_currency(@total_balance, unit: "PLN ", precision: 2) %>
+  </h2>
 </div>
 
-<h2>Budgets</h2>
-<div>
-  <% @budgets.each do |budget| %>
-    <%= link_to budget_path(budget) do %>
-      <div>
-        <h3><%= budget.name %></h3>
-        <p><%= number_to_currency(budget.balance, unit: "PLN ", precision: 2) %></p>
-      </div>
+<h2 class="text-lg font-semibold text-slate-900 mb-4">Budgets</h2>
+
+<% if @budgets.any? %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <% @budgets.each do |budget| %>
+      <%= link_to budget_path(budget), class: "block" do %>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 hover:shadow-md transition-shadow">
+          <p class="font-medium text-slate-900"><%= budget.name %></p>
+          <p class="text-lg font-semibold mt-1 <%= budget.balance >= 0 ? 'text-emerald-600' : 'text-rose-600' %>">
+            <%= number_to_currency(budget.balance, unit: "PLN ", precision: 2) %>
+          </p>
+        </div>
+      <% end %>
     <% end %>
-  <% end %>
-</div>
-
-<% if @budgets.empty? %>
-  <p>No budgets yet. <%= link_to "Create your first budget", new_budget_path %>.</p>
+  </div>
 <% end %>
 
-<h2>Income vs. Expenses (<%= Date.current.strftime("%B %Y") %>)</h2>
+<% if @budgets.empty? %>
+  <div class="text-center py-12 text-slate-500 mb-8">
+    <p class="mb-4">No budgets yet.</p>
+    <%= link_to "Create your first budget", new_budget_path, class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors" %>
+  </div>
+<% end %>
 
-<div data-controller="chart"
-     data-chart-income-value="<%= @monthly_income %>"
-     data-chart-expenses-value="<%= @monthly_expenses %>">
-  <canvas data-chart-target="canvas" width="400" height="200"></canvas>
+<h2 class="text-lg font-semibold text-slate-900 mb-4">Income vs. Expenses (<%= Date.current.strftime("%B %Y") %>)</h2>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+  <div data-controller="chart"
+       data-chart-income-value="<%= @monthly_income %>"
+       data-chart-expenses-value="<%= @monthly_expenses %>">
+    <canvas data-chart-target="canvas" width="400" height="200"></canvas>
+  </div>
 </div>

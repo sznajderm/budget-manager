@@ -1,28 +1,39 @@
-<h1>Categories</h1>
-<%= link_to "New Category", new_category_path %>
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Transactions</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @categories.each do |category| %>
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Categories</h1>
+  <%= link_to "New Category", new_category_path,
+      class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors" %>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
+  <table class="min-w-full divide-y divide-slate-200">
+    <thead class="bg-slate-50">
       <tr>
-        <td><%= category.name %></td>
-        <td><%= category.transactions.count %></td>
-        <td>
-          <%= link_to "Edit", edit_category_path(category) %>
-          <% if category.transactions.any? %>
-            <%= link_to "Delete", edit_category_path(category, delete: true) %>
-          <% else %>
-            <%= button_to "Delete", category_path(category), method: :delete,
-                data: { turbo_confirm: "Are you sure?" } %>
-          <% end %>
-        </td>
+        <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</th>
+        <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Transactions</th>
+        <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      <% @categories.each do |category| %>
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-6 py-4 text-sm text-slate-900 whitespace-nowrap font-medium"><%= category.name %></td>
+          <td class="px-6 py-4 text-sm text-slate-900 whitespace-nowrap"><%= category.transactions.count %></td>
+          <td class="px-6 py-4 text-sm whitespace-nowrap">
+            <div class="flex items-center gap-3">
+              <%= link_to "Edit", edit_category_path(category),
+                  class: "text-indigo-600 hover:text-indigo-500 text-sm font-medium" %>
+              <% if category.transactions.any? %>
+                <%= link_to "Delete", edit_category_path(category, delete: true),
+                    class: "text-rose-600 hover:text-rose-500 text-sm font-medium" %>
+              <% else %>
+                <%= button_to "Delete", category_path(category), method: :delete,
+                    form_class: "inline", class: "text-rose-600 hover:text-rose-500 text-sm font-medium cursor-pointer",
+                    data: { turbo_confirm: "Are you sure?" } %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,3 +1,10 @@
-<h1>Edit Transaction</h1>
-<%= render "form", budget: @budget, transaction: @transaction, categories: @categories %>
-<%= link_to "Back", budget_path(@budget) %>
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <h1 class="text-2xl font-bold text-slate-900 mb-6">Edit Transaction</h1>
+    <%= render "form", budget: @budget, transaction: @transaction, categories: @categories %>
+  </div>
+
+  <div class="mt-4">
+    <%= link_to "Back", budget_path(@budget), class: "inline-flex items-center px-4 py-2 bg-white text-slate-700 text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-50 transition-colors" %>
+  </div>
+</div>

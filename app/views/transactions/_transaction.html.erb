@@ -1,16 +1,23 @@
-<tr>
-  <td><%= transaction.date %></td>
-  <td><%= transaction.description %></td>
-  <td><%= transaction.category.name %></td>
-  <td>
-    <span class="<%= transaction.income? ? 'text-green-600' : 'text-red-600' %>">
-      <%= transaction.transaction_type.humanize %>
-    </span>
+<tr class="hover:bg-slate-50 transition-colors">
+  <td class="px-6 py-4 text-sm text-slate-900 whitespace-nowrap"><%= transaction.date %></td>
+  <td class="px-6 py-4 text-sm text-slate-900"><%= transaction.description %></td>
+  <td class="px-6 py-4 text-sm text-slate-900 whitespace-nowrap"><%= transaction.category.name %></td>
+  <td class="px-6 py-4 text-sm whitespace-nowrap">
+    <% if transaction.income? %>
+      <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Income</span>
+    <% else %>
+      <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800">Expense</span>
+    <% end %>
   </td>
-  <td><%= number_to_currency(transaction.amount, unit: "PLN ", precision: 2) %></td>
-  <td>
-    <%= link_to "Edit", edit_budget_transaction_path(transaction.budget, transaction) %>
-    <%= button_to "Delete", budget_transaction_path(transaction.budget, transaction),
-        method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+  <td class="px-6 py-4 text-sm whitespace-nowrap font-medium <%= transaction.income? ? 'text-emerald-600' : 'text-rose-600' %>">
+    <%= number_to_currency(transaction.amount, unit: "PLN ", precision: 2) %>
+  </td>
+  <td class="px-6 py-4 text-sm whitespace-nowrap">
+    <div class="flex items-center gap-3">
+      <%= link_to "Edit", edit_budget_transaction_path(transaction.budget, transaction), class: "text-indigo-600 hover:text-indigo-500 text-sm font-medium" %>
+      <%= button_to "Delete", budget_transaction_path(transaction.budget, transaction),
+          method: :delete, data: { turbo_confirm: "Are you sure?" },
+          form_class: "inline", class: "text-rose-600 hover:text-rose-500 text-sm font-medium cursor-pointer" %>
+    </div>
   </td>
 </tr>

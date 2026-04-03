@@ -31,12 +31,11 @@
   </div>
 <% end %>
 
-<h2 class="text-lg font-semibold text-slate-900 mb-4">Income vs. Expenses (<%= Date.current.strftime("%B %Y") %>)</h2>
+<h2 class="text-lg font-semibold text-slate-900 mb-4">Income vs. Expenses (Last 12 Months)</h2>
 
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
   <div data-controller="chart"
-       data-chart-income-value="<%= @monthly_income %>"
-       data-chart-expenses-value="<%= @monthly_expenses %>">
+       data-chart-monthly-data-value="<%= @monthly_chart_data.to_json %>">
     <canvas data-chart-target="canvas" width="400" height="200"></canvas>
   </div>
 </div>

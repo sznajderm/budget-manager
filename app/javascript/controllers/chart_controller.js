@@ -6,32 +6,36 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, L
 export default class extends Controller {
   static targets = ["canvas"]
   static values = {
-    income: Number,
-    expenses: Number
+    monthlyData: Array
   }
 
   connect() {
-    if (this.incomeValue === 0 && this.expensesValue === 0) {
+    const data = this.monthlyDataValue
+
+    if (data.every(d => d.net === 0)) {
       this.canvasTarget.parentElement.innerHTML =
-        '<p class="text-slate-400 text-center py-12">No transactions this month.</p>'
+        '<p class="text-slate-400 text-center py-12">No transactions in the last 12 months.</p>'
       return
     }
+
+    const labels = data.map(d => d.label)
+    const values = data.map(d => d.net)
+    const colors = values.map(v =>
+      v >= 0 ? "rgba(34, 197, 94, 0.7)" : "rgba(239, 68, 68, 0.7)"
+    )
+    const borderColors = values.map(v =>
+      v >= 0 ? "rgb(34, 197, 94)" : "rgb(239, 68, 68)"
+    )
 
     new Chart(this.canvasTarget, {
       type: "bar",
       data: {
-        labels: ["Income", "Expenses"],
+        labels,
         datasets: [{
-          label: "Amount (PLN)",
-          data: [this.incomeValue, this.expensesValue],
-          backgroundColor: [
-            "rgba(34, 197, 94, 0.7)",
-            "rgba(239, 68, 68, 0.7)"
-          ],
-          borderColor: [
-            "rgb(34, 197, 94)",
-            "rgb(239, 68, 68)"
-          ],
+          label: "Net (PLN)",
+          data: values,
+          backgroundColor: colors,
+          borderColor: borderColors,
           borderWidth: 1
         }]
       },

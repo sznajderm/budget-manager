@@ -14,7 +14,7 @@
   </td>
   <td class="px-6 py-4 text-sm whitespace-nowrap">
     <div class="flex items-center gap-3">
-      <%= link_to "Edit", edit_budget_transaction_path(transaction.budget, transaction), class: "text-indigo-600 hover:text-indigo-500 text-sm font-medium" %>
+      <%= link_to "Edit", edit_budget_transaction_path(transaction.budget, transaction), data: { turbo_frame: "_top" }, class: "text-indigo-600 hover:text-indigo-500 text-sm font-medium" %>
       <%= button_to "Delete", budget_transaction_path(transaction.budget, transaction),
           method: :delete, data: { turbo_confirm: "Are you sure?" },
           form_class: "inline", class: "text-rose-600 hover:text-rose-500 text-sm font-medium cursor-pointer" %>

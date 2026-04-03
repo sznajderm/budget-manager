@@ -29,7 +29,7 @@ class ImportsController < ApplicationController
     @result = @service.parse
     @csv_data = csv_content
 
-    render :create
+    render :create, status: :unprocessable_entity
   end
 
   def import_confirmed
@@ -38,6 +38,6 @@ class ImportsController < ApplicationController
     service.parse
     @result = service.import
 
-    render :create
+    redirect_to budget_path(@budget), notice: "Successfully imported #{@result[:imported]} transactions."
   end
 end

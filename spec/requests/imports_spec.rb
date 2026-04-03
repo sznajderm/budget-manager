@@ -22,7 +22,9 @@ RSpec.describe "Imports", type: :request do
         }
 
         expect(budget.transactions.count).to eq(1)
-        expect(response.body).to include("Imported 1 of 1")
+        expect(response).to redirect_to(budget_path(budget))
+        follow_redirect!
+        expect(response.body).to include("Successfully imported 1 transactions")
       end
     end
   end

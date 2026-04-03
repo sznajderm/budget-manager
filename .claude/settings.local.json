@@ -9,7 +9,8 @@
       "Bash(bundle install:*)",
       "Bash(bundle exec:*)",
       "Bash(bin/rails generate:*)",
-      "Bash(bin/rails db:migrate)"
+      "Bash(bin/rails db:migrate)",
+      "Bash(bundle add:*)"
     ]
   }
 }

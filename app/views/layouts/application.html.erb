@@ -23,6 +23,35 @@
   </head>
 
   <body>
-    <%= yield %>
+    <nav>
+      <div>
+        <strong><%= link_to "Budget Manager", root_path %></strong>
+
+        <% if user_signed_in? %>
+          <div>
+            <%= link_to "Dashboard", root_path %>
+            <%= link_to "Budgets", budgets_path %>
+            <%= link_to "Categories", categories_path %>
+          </div>
+
+          <div>
+            <span><%= current_user.email %></span>
+            <%= button_to "Log out", destroy_user_session_path, method: :delete %>
+          </div>
+        <% end %>
+      </div>
+    </nav>
+
+    <main>
+      <% if notice.present? %>
+        <div><%= notice %></div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>

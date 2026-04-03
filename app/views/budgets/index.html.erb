@@ -1,0 +1,20 @@
+<h1>Budgets</h1>
+<%= link_to "New Budget", new_budget_path %>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Balance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @budgets.each do |budget| %>
+      <tr>
+        <td><%= link_to budget.name, budget_path(budget) %></td>
+        <td><%= budget.description %></td>
+        <td><%= number_to_currency(budget.balance, unit: "PLN ", precision: 2) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

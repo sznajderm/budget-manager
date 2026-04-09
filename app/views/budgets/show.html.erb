@@ -13,11 +13,26 @@
         data: { turbo_confirm: "Are you sure? This will delete all transactions." } %>
     <%= link_to "Upload CSV", new_budget_import_path(@budget),
         class: "inline-flex items-center px-4 py-2 bg-white text-slate-700 text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-50 transition-colors" %>
+    <%= link_to "Connect Bank", new_bank_connection_path(budget_id: @budget.id),
+        class: "inline-flex items-center px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors" %>
     <%= link_to "Add Transaction", new_budget_transaction_path(@budget),
         class: "inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors" %>
   </div>
 </div>
 <p class="text-slate-500 mb-6"><%= @budget.description %></p>
+
+<% @budget.bank_connections.active.each do |connection| %>
+  <div class="flex items-center gap-3 mb-4 bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-3">
+    <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+    <span class="text-sm text-emerald-800 font-medium"><%= connection.bank_name %></span>
+    <% if connection.last_synced_at %>
+      <span class="text-xs text-emerald-600">Last synced: <%= time_ago_in_words(connection.last_synced_at) %> ago</span>
+    <% end %>
+    <%= button_to "Disconnect", bank_connection_path(connection), method: :delete,
+        class: "ml-auto text-xs text-rose-600 hover:text-rose-800",
+        data: { turbo_confirm: "Disconnect this bank account?" } %>
+  </div>
+<% end %>
 
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
   <%= form_with(url: budget_path(@budget), method: :get,

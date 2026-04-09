@@ -6,6 +6,7 @@ class User < ApplicationRecord
 
   has_many :categories, dependent: :destroy
   has_many :budgets, dependent: :destroy
+  has_many :bank_connections, dependent: :destroy
 
   after_create :seed_default_categories
 

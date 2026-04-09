@@ -60,6 +60,7 @@ end
 
 group :test do
   gem "shoulda-matchers", "~> 6.0"
+  gem "webmock", "~> 3.24"
 end
 
 group :development do
@@ -68,6 +69,9 @@ group :development do
 end
 
 gem "csv", "~> 3.3"
+
+# HTTP client for Tink Open Banking API
+gem "faraday"
 
 # Tailwind CSS [https://github.com/rails/tailwindcss-rails]
 gem "tailwindcss-rails"

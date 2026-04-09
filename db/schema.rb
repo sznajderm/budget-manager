@@ -10,9 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_04_03_084742) do
+ActiveRecord::Schema[8.0].define(version: 2026_04_03_124601) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "bank_connections", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "budget_id", null: false
+    t.string "provider", default: "tink", null: false
+    t.string "tink_user_id"
+    t.string "tink_credentials_id"
+    t.text "access_token_ciphertext"
+    t.datetime "token_expires_at"
+    t.datetime "last_synced_at"
+    t.string "status", default: "pending", null: false
+    t.string "bank_name"
+    t.string "account_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["budget_id"], name: "index_bank_connections_on_budget_id"
+    t.index ["user_id"], name: "index_bank_connections_on_user_id"
+  end
 
   create_table "budgets", force: :cascade do |t|
     t.string "name"
@@ -40,6 +58,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_04_03_084742) do
     t.bigint "category_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "external_id"
+    t.index ["budget_id", "external_id"], name: "index_transactions_on_budget_id_and_external_id", unique: true, where: "(external_id IS NOT NULL)"
     t.index ["budget_id"], name: "index_transactions_on_budget_id"
     t.index ["category_id"], name: "index_transactions_on_category_id"
   end
@@ -56,6 +76,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_04_03_084742) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "bank_connections", "budgets"
+  add_foreign_key "bank_connections", "users"
   add_foreign_key "budgets", "users"
   add_foreign_key "categories", "users"
   add_foreign_key "transactions", "budgets"

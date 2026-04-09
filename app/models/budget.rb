@@ -1,6 +1,7 @@
 class Budget < ApplicationRecord
   belongs_to :user
   has_many :transactions, dependent: :destroy
+  has_many :bank_connections, dependent: :destroy
 
   validates :name, presence: true
 

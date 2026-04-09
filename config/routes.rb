@@ -6,6 +6,12 @@ Rails.application.routes.draw do
     resources :imports, only: [:new, :create]
   end
 
+  resources :bank_connections, only: [:new, :destroy] do
+    collection do
+      get :callback
+    end
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "dashboards#show"
